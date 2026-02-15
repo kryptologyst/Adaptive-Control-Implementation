@@ -1,0 +1,85 @@
+# Default configuration for adaptive control experiments
+
+name: "adaptive_control_experiment"
+description: "Default adaptive control experiment configuration"
+tags: ["adaptive_control", "robotics", "control"]
+
+# Controller configuration
+controller:
+  type: "simple"  # simple, mrac, robust, learning
+  state_dim: 2
+  control_dim: 1
+  dt: 0.01
+  device: "cpu"  # cpu, cuda, mps
+  seed: 42
+  
+  # Simple controller parameters
+  initial_gain: 1.0
+  adaptation_rate: 0.01
+  damping: 0.1
+  
+  # MRAC parameters
+  reference_model: null
+  mrac_adaptation_rate: 0.1
+  
+  # Robust controller parameters
+  robustness_param: 0.1
+  
+  # Learning controller parameters
+  hidden_dim: 64
+  learning_rate: 0.001
+
+# Environment configuration
+environment:
+  type: "double_integrator"  # pendulum, double_integrator, two_link_arm, quadrotor
+  dt: 0.01
+  device: "cpu"
+  seed: 42
+  
+  # Pendulum parameters
+  mass: 1.0
+  length: 1.0
+  gravity: 9.81
+  damping: 0.1
+  
+  # Two-link arm parameters
+  m1: 1.0
+  m2: 1.0
+  l1: 1.0
+  l2: 1.0
+  
+  # Quadrotor parameters
+  quad_mass: 1.0
+  Ixx: 0.1
+  Iyy: 0.1
+  Izz: 0.2
+
+# Evaluation configuration
+evaluation:
+  dt: 0.01
+  settling_threshold: 0.02
+  overshoot_threshold: 0.05
+  num_trials: 10
+  trial_duration: 10.0
+  seed: 42
+
+# Reference trajectory configuration
+reference:
+  type: "step"  # step, sinusoid, ramp, chirp
+  amplitude: 1.0
+  frequency: 0.5
+  step_time: 2.0
+  slope: 0.1
+  start_time: 1.0
+  f0: 0.1
+  f1: 2.0
+
+# Output configuration
+output_dir: "results"
+save_results: true
+save_plots: true
+save_videos: false
+
+# Logging configuration
+log_level: "INFO"
+log_file: null

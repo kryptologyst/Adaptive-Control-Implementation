@@ -1,0 +1,85 @@
+# Advanced configuration for learning-based adaptive control
+
+name: "learning_adaptive_control"
+description: "Advanced learning-based adaptive control experiment"
+tags: ["adaptive_control", "learning", "neural_networks", "reinforcement_learning"]
+
+# Controller configuration
+controller:
+  type: "learning"
+  state_dim: 4  # Higher dimensional state for more complex control
+  control_dim: 2
+  dt: 0.01
+  device: "cpu"  # Change to "cuda" if GPU available
+  seed: 42
+  
+  # Simple controller parameters (fallback)
+  initial_gain: 1.0
+  adaptation_rate: 0.01
+  damping: 0.1
+  
+  # MRAC parameters
+  reference_model: null
+  mrac_adaptation_rate: 0.1
+  
+  # Robust controller parameters
+  robustness_param: 0.1
+  
+  # Learning controller parameters
+  hidden_dim: 128  # Larger network
+  learning_rate: 0.0005  # Lower learning rate for stability
+
+# Environment configuration
+environment:
+  type: "two_link_arm"  # More complex environment
+  dt: 0.01
+  device: "cpu"
+  seed: 42
+  
+  # Pendulum parameters
+  mass: 1.0
+  length: 1.0
+  gravity: 9.81
+  damping: 0.1
+  
+  # Two-link arm parameters
+  m1: 1.0
+  m2: 1.0
+  l1: 1.0
+  l2: 1.0
+  
+  # Quadrotor parameters
+  quad_mass: 1.0
+  Ixx: 0.1
+  Iyy: 0.1
+  Izz: 0.2
+
+# Evaluation configuration
+evaluation:
+  dt: 0.01
+  settling_threshold: 0.05  # More lenient threshold for complex system
+  overshoot_threshold: 0.1
+  num_trials: 15
+  trial_duration: 20.0  # Longer trials for learning
+  seed: 42
+
+# Reference trajectory configuration
+reference:
+  type: "chirp"  # More challenging trajectory
+  amplitude: 1.0
+  frequency: 0.5
+  step_time: 2.0
+  slope: 0.1
+  start_time: 1.0
+  f0: 0.1
+  f1: 1.0  # Slower chirp for learning
+
+# Output configuration
+output_dir: "learning_results"
+save_results: true
+save_plots: true
+save_videos: true  # Save videos for learning visualization
+
+# Logging configuration
+log_level: "DEBUG"  # More verbose logging for learning
+log_file: "learning.log"
